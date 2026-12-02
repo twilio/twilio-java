@@ -67,7 +67,9 @@
     <profile>
       <id>coverage</id>
       <activation>
-        <activeByDefault>true</activeByDefault>
+        <property>
+          <name>!skipCoverage</name>
+        </property>
       </activation>
       <build>
         <plugins>
@@ -219,6 +221,7 @@
     <objenesis.version>3.4</objenesis.version>
     <surefire.version>3.5.2</surefire.version>
     <jacoco.version>0.8.16</jacoco.version>
+    <argLine></argLine>
     <surefire.argLine></surefire.argLine>
     <surefire.agentArgLine></surefire.agentArgLine>
     <skip.tests>false</skip.tests>
@@ -532,7 +535,7 @@
         <configuration>
           <forkCount>8</forkCount>
           <reuseForks>true</reuseForks>
-          <argLine>${surefire.argLine} ${surefire.agentArgLine}</argLine>
+          <argLine>@{argLine} ${surefire.argLine} ${surefire.agentArgLine}</argLine>
         </configuration>
       </plugin>
       <plugin>

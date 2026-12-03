@@ -213,6 +213,9 @@ public class Verification extends Resource {
     private final String payee;
 
     @Getter
+    private final String riskResponse;
+
+    @Getter
     private final List<Object> sendCodeAttempts;
 
     @Getter
@@ -253,6 +256,7 @@ public class Verification extends Resource {
         ) final ZonedDateTime dateUpdated,
         @JsonProperty("lookup") final Object lookup,
         @JsonProperty("payee") final String payee,
+        @JsonProperty("risk_response") final String riskResponse,
         @JsonProperty("send_code_attempts") final List<Object> sendCodeAttempts,
         @JsonProperty("service_sid") final String serviceSid,
         @JsonProperty("sid") final String sid,
@@ -269,6 +273,7 @@ public class Verification extends Resource {
         this.dateUpdated = dateUpdated;
         this.lookup = lookup;
         this.payee = payee;
+        this.riskResponse = riskResponse;
         this.sendCodeAttempts = sendCodeAttempts;
         this.serviceSid = serviceSid;
         this.sid = sid;
@@ -298,6 +303,7 @@ public class Verification extends Resource {
             Objects.equals(dateUpdated, other.dateUpdated) &&
             Objects.equals(lookup, other.lookup) &&
             Objects.equals(payee, other.payee) &&
+            Objects.equals(riskResponse, other.riskResponse) &&
             Objects.equals(sendCodeAttempts, other.sendCodeAttempts) &&
             Objects.equals(serviceSid, other.serviceSid) &&
             Objects.equals(sid, other.sid) &&
@@ -319,6 +325,7 @@ public class Verification extends Resource {
             dateUpdated,
             lookup,
             payee,
+            riskResponse,
             sendCodeAttempts,
             serviceSid,
             sid,

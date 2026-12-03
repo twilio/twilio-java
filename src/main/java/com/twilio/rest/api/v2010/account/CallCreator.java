@@ -58,6 +58,7 @@ public class CallCreator extends Creator<Call> {
     private List<String> recordingStatusCallbackEvent;
     private String trim;
     private String callerId;
+    private String callerDisplayName;
     private Integer machineDetectionSpeechThreshold;
     private Integer machineDetectionSpeechEndThreshold;
     private Integer machineDetectionSilenceTimeout;
@@ -284,6 +285,11 @@ public class CallCreator extends Creator<Call> {
 
     public CallCreator setCallerId(final String callerId) {
         this.callerId = callerId;
+        return this;
+    }
+
+    public CallCreator setCallerDisplayName(final String callerDisplayName) {
+        this.callerDisplayName = callerDisplayName;
         return this;
     }
 
@@ -664,6 +670,15 @@ public class CallCreator extends Creator<Call> {
                 request,
                 "CallerId",
                 callerId,
+                ParameterType.URLENCODED
+            );
+        }
+
+        if (callerDisplayName != null) {
+            Serializer.toString(
+                request,
+                "CallerDisplayName",
+                callerDisplayName,
                 ParameterType.URLENCODED
             );
         }

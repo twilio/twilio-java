@@ -5,7 +5,7 @@
   <artifactId>twilio</artifactId>
   <packaging>jar</packaging>
   <name>twilio</name>
-  <version>13.2.1</version>
+  <version>13.3.0</version>
   <description>Twilio Java Helper Library</description>
   <url>https://www.twilio.com</url>
   <licenses>
@@ -19,7 +19,7 @@
     <url>git@github.com:twilio/twilio-java.git</url>
     <connection>scm:git:git@github.com:twilio/twilio-java.git</connection>
     <developerConnection>scm:git:git@github.com:twilio/twilio-java.git</developerConnection>
-    <tag>13.2.1</tag>
+    <tag>13.3.0</tag>
   </scm>
   <developers>
     <developer>
@@ -205,7 +205,6 @@
         <jdk>[21,)</jdk>
       </activation>
       <properties>
-        <!-- Mockito's inline mock maker attaches an agent at runtime; JDK 21+ warns and future JDKs will block it -->
         <surefire.agentArgLine>-XX:+EnableDynamicAgentLoading</surefire.agentArgLine>
       </properties>
     </profile>
@@ -434,7 +433,6 @@
           <target>8</target>
           <showDeprecation>true</showDeprecation>
           <forceJavacCompilerUse>true</forceJavacCompilerUse>
-          <!-- JDK 23+ no longer runs annotation processors found on the classpath; declare Lombok explicitly -->
           <annotationProcessorPaths>
             <path>
               <groupId>org.projectlombok</groupId>

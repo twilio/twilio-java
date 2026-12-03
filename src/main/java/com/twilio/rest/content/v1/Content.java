@@ -128,7 +128,10 @@ public class Content extends Resource {
         VOICE_CALL("VOICE_CALL"),
         PIX("PIX"),
         BOLETO("BOLETO"),
-        PAYMENT_LINK("PAYMENT_LINK");
+        PAYMENT_LINK("PAYMENT_LINK"),
+        REQUEST_LOCATION("REQUEST_LOCATION"),
+        VIEW_LOCATION("VIEW_LOCATION"),
+        CALENDAR_EVENT("CALENDAR_EVENT");
 
         private final String value;
 
@@ -3091,6 +3094,46 @@ public class Content extends Resource {
         @Getter
         private final String digitableLine;
 
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("latitude")
+        @Getter
+        private final String latitude;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("longitude")
+        @Getter
+        private final String longitude;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("label")
+        @Getter
+        private final String label;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("startTime")
+        @Getter
+        private final String startTime;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("endTime")
+        @Getter
+        private final String endTime;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("eventTitle")
+        @Getter
+        private final String eventTitle;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("eventDescription")
+        @Getter
+        private final String eventDescription;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("fallbackURL")
+        @Getter
+        private final String fallbackURL;
+
         private CardAction(Builder builder) {
             this.type = builder.type;
             this.title = builder.title;
@@ -3100,6 +3143,14 @@ public class Content extends Resource {
             this.code = builder.code;
             this.webviewSize = builder.webviewSize;
             this.digitableLine = builder.digitableLine;
+            this.latitude = builder.latitude;
+            this.longitude = builder.longitude;
+            this.label = builder.label;
+            this.startTime = builder.startTime;
+            this.endTime = builder.endTime;
+            this.eventTitle = builder.eventTitle;
+            this.eventDescription = builder.eventDescription;
+            this.fallbackURL = builder.fallbackURL;
         }
 
         public static Builder builder(final Content.CardActionType type) {
@@ -3140,6 +3191,30 @@ public class Content extends Resource {
 
             @JsonProperty("digitable_line")
             private String digitableLine;
+
+            @JsonProperty("latitude")
+            private String latitude;
+
+            @JsonProperty("longitude")
+            private String longitude;
+
+            @JsonProperty("label")
+            private String label;
+
+            @JsonProperty("startTime")
+            private String startTime;
+
+            @JsonProperty("endTime")
+            private String endTime;
+
+            @JsonProperty("eventTitle")
+            private String eventTitle;
+
+            @JsonProperty("eventDescription")
+            private String eventDescription;
+
+            @JsonProperty("fallbackURL")
+            private String fallbackURL;
 
             @JsonCreator
             public Builder(
@@ -3197,6 +3272,62 @@ public class Content extends Resource {
                 return this;
             }
 
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("latitude")
+            public Builder latitude(String latitude) {
+                this.latitude = latitude;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("longitude")
+            public Builder longitude(String longitude) {
+                this.longitude = longitude;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("label")
+            public Builder label(String label) {
+                this.label = label;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("startTime")
+            public Builder startTime(String startTime) {
+                this.startTime = startTime;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("endTime")
+            public Builder endTime(String endTime) {
+                this.endTime = endTime;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("eventTitle")
+            public Builder eventTitle(String eventTitle) {
+                this.eventTitle = eventTitle;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("eventDescription")
+            public Builder eventDescription(String eventDescription) {
+                this.eventDescription = eventDescription;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("fallbackURL")
+            public Builder fallbackURL(String fallbackURL) {
+                this.fallbackURL = fallbackURL;
+                return this;
+            }
+
             public CardAction build() {
                 return new CardAction(this);
             }
@@ -3221,7 +3352,15 @@ public class Content extends Resource {
                 Objects.equals(id, other.id) &&
                 Objects.equals(code, other.code) &&
                 Objects.equals(webviewSize, other.webviewSize) &&
-                Objects.equals(digitableLine, other.digitableLine)
+                Objects.equals(digitableLine, other.digitableLine) &&
+                Objects.equals(latitude, other.latitude) &&
+                Objects.equals(longitude, other.longitude) &&
+                Objects.equals(label, other.label) &&
+                Objects.equals(startTime, other.startTime) &&
+                Objects.equals(endTime, other.endTime) &&
+                Objects.equals(eventTitle, other.eventTitle) &&
+                Objects.equals(eventDescription, other.eventDescription) &&
+                Objects.equals(fallbackURL, other.fallbackURL)
             );
         }
 
@@ -3235,7 +3374,15 @@ public class Content extends Resource {
                 id,
                 code,
                 webviewSize,
-                digitableLine
+                digitableLine,
+                latitude,
+                longitude,
+                label,
+                startTime,
+                endTime,
+                eventTitle,
+                eventDescription,
+                fallbackURL
             );
         }
     }

@@ -391,12 +391,18 @@ public class Query extends Resource {
         private final String domain;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("properties")
+        @Getter
+        private final InsightsQueryRequestProperties properties;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("query")
         @Getter
         private final QueryDefinition query;
 
         private InsightsQueryRequest(Builder builder) {
             this.domain = builder.domain;
+            this.properties = builder.properties;
             this.query = builder.query;
         }
 
@@ -418,6 +424,9 @@ public class Query extends Resource {
             @JsonProperty("domain")
             private String domain;
 
+            @JsonProperty("properties")
+            private InsightsQueryRequestProperties properties;
+
             @JsonProperty("query")
             private QueryDefinition query;
 
@@ -430,6 +439,15 @@ public class Query extends Resource {
             @JsonProperty("domain")
             public Builder domain(String domain) {
                 this.domain = domain;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("properties")
+            public Builder properties(
+                InsightsQueryRequestProperties properties
+            ) {
+                this.properties = properties;
                 return this;
             }
 
@@ -451,13 +469,83 @@ public class Query extends Resource {
             InsightsQueryRequest other = (InsightsQueryRequest) o;
             return (
                 Objects.equals(domain, other.domain) &&
+                Objects.equals(properties, other.properties) &&
                 Objects.equals(query, other.query)
             );
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(domain, query);
+            return Objects.hash(domain, properties, query);
+        }
+    }
+
+    @JsonDeserialize(builder = InsightsQueryRequestProperties.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class InsightsQueryRequestProperties {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("timezone")
+        @Getter
+        private final String timezone;
+
+        private InsightsQueryRequestProperties(Builder builder) {
+            this.timezone = builder.timezone;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InsightsQueryRequestProperties fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(
+                jsonString,
+                InsightsQueryRequestProperties.class
+            );
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("timezone")
+            private String timezone;
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("timezone")
+            public Builder timezone(String timezone) {
+                this.timezone = timezone;
+                return this;
+            }
+
+            public InsightsQueryRequestProperties build() {
+                return new InsightsQueryRequestProperties(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            InsightsQueryRequestProperties other =
+                (InsightsQueryRequestProperties) o;
+            return (Objects.equals(timezone, other.timezone));
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(timezone);
         }
     }
 

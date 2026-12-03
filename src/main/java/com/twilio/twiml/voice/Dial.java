@@ -165,6 +165,7 @@ public class Dial extends TwiML {
     private final Boolean hangupOnStar;
     private final Integer timeLimit;
     private final String callerId;
+    private final String callerDisplayName;
     private final Dial.Record record;
     private final Dial.Trim trim;
     private final URI recordingStatusCallback;
@@ -199,6 +200,7 @@ public class Dial extends TwiML {
         this.hangupOnStar = b.hangupOnStar;
         this.timeLimit = b.timeLimit;
         this.callerId = b.callerId;
+        this.callerDisplayName = b.callerDisplayName;
         this.record = b.record;
         this.trim = b.trim;
         this.recordingStatusCallback = b.recordingStatusCallback;
@@ -251,6 +253,9 @@ public class Dial extends TwiML {
         }
         if (this.getCallerId() != null) {
             attrs.put("callerId", this.getCallerId());
+        }
+        if (this.getCallerDisplayName() != null) {
+            attrs.put("callerDisplayName", this.getCallerDisplayName());
         }
         if (this.getRecord() != null) {
             attrs.put("record", this.getRecord().toString());
@@ -350,6 +355,15 @@ public class Dial extends TwiML {
      */
     public String getCallerId() {
         return callerId;
+    }
+
+    /**
+     * Display name to show in the SIP From header
+     *
+     * @return Display name to show in the SIP From header
+     */
+    public String getCallerDisplayName() {
+        return callerDisplayName;
     }
 
     /**
@@ -532,6 +546,7 @@ public class Dial extends TwiML {
         private Boolean hangupOnStar;
         private Integer timeLimit;
         private String callerId;
+        private String callerDisplayName;
         private Dial.Record record;
         private Dial.Trim trim;
         private URI recordingStatusCallback;
@@ -620,6 +635,15 @@ public class Dial extends TwiML {
         @JacksonXmlProperty(isAttribute = true, localName = "callerId")
         public Builder callerId(String callerId) {
             this.callerId = callerId;
+            return this;
+        }
+
+        /**
+         * Display name to show in the SIP From header
+         */
+        @JacksonXmlProperty(isAttribute = true, localName = "callerDisplayName")
+        public Builder callerDisplayName(String callerDisplayName) {
+            this.callerDisplayName = callerDisplayName;
             return this;
         }
 

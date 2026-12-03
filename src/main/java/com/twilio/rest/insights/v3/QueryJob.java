@@ -164,8 +164,59 @@ public class QueryJob extends Resource {
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static class DeleteQueryJobResponse extends Resource {
 
+        @Getter
+        private final ZonedDateTime completedAt;
+
+        @Getter
+        private final ZonedDateTime createdAt;
+
+        @Getter
+        private final OperationError error;
+
+        @Getter
+        private final String operationId;
+
+        @Getter
+        private final String resultId;
+
+        @Getter
+        private final String resultRetentionPeriod;
+
+        @Getter
+        private final URI resultUrl;
+
+        @Getter
+        private final QueryJob.LongRunningOperationStatus status;
+
+        @Getter
+        private final URI statusUrl;
+
         @JsonCreator
-        private DeleteQueryJobResponse() {}
+        private DeleteQueryJobResponse(
+            @JsonProperty("completedAt") final ZonedDateTime completedAt,
+            @JsonProperty("createdAt") final ZonedDateTime createdAt,
+            @JsonProperty("error") final OperationError error,
+            @JsonProperty("operationId") final String operationId,
+            @JsonProperty("resultId") final String resultId,
+            @JsonProperty(
+                "resultRetentionPeriod"
+            ) final String resultRetentionPeriod,
+            @JsonProperty("resultUrl") final URI resultUrl,
+            @JsonProperty(
+                "status"
+            ) final QueryJob.LongRunningOperationStatus status,
+            @JsonProperty("statusUrl") final URI statusUrl
+        ) {
+            this.completedAt = completedAt;
+            this.createdAt = createdAt;
+            this.error = error;
+            this.operationId = operationId;
+            this.resultId = resultId;
+            this.resultRetentionPeriod = resultRetentionPeriod;
+            this.resultUrl = resultUrl;
+            this.status = status;
+            this.statusUrl = statusUrl;
+        }
 
         public static DeleteQueryJobResponse fromJson(
             final InputStream json,
@@ -194,12 +245,35 @@ public class QueryJob extends Resource {
                 return false;
             }
             DeleteQueryJobResponse other = (DeleteQueryJobResponse) o;
-            return true;
+            return (
+                Objects.equals(completedAt, other.completedAt) &&
+                Objects.equals(createdAt, other.createdAt) &&
+                Objects.equals(error, other.error) &&
+                Objects.equals(operationId, other.operationId) &&
+                Objects.equals(resultId, other.resultId) &&
+                Objects.equals(
+                    resultRetentionPeriod,
+                    other.resultRetentionPeriod
+                ) &&
+                Objects.equals(resultUrl, other.resultUrl) &&
+                Objects.equals(status, other.status) &&
+                Objects.equals(statusUrl, other.statusUrl)
+            );
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash();
+            return Objects.hash(
+                completedAt,
+                createdAt,
+                error,
+                operationId,
+                resultId,
+                resultRetentionPeriod,
+                resultUrl,
+                status,
+                statusUrl
+            );
         }
     }
 
@@ -480,6 +554,10 @@ public class QueryJob extends Resource {
         return new QueryJobCreator(insightsQueryRequest);
     }
 
+    public static QueryJobDeleter deleter(final String pathOperationId) {
+        return new QueryJobDeleter(pathOperationId);
+    }
+
     public static QueryJobFetcher fetcher(final String pathOperationId) {
         return new QueryJobFetcher(pathOperationId);
     }
@@ -574,12 +652,18 @@ public class QueryJob extends Resource {
         private final String domain;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("properties")
+        @Getter
+        private final InsightsQueryRequestProperties properties;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("query")
         @Getter
         private final QueryDefinition query;
 
         private InsightsQueryRequest(Builder builder) {
             this.domain = builder.domain;
+            this.properties = builder.properties;
             this.query = builder.query;
         }
 
@@ -601,6 +685,9 @@ public class QueryJob extends Resource {
             @JsonProperty("domain")
             private String domain;
 
+            @JsonProperty("properties")
+            private InsightsQueryRequestProperties properties;
+
             @JsonProperty("query")
             private QueryDefinition query;
 
@@ -613,6 +700,15 @@ public class QueryJob extends Resource {
             @JsonProperty("domain")
             public Builder domain(String domain) {
                 this.domain = domain;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("properties")
+            public Builder properties(
+                InsightsQueryRequestProperties properties
+            ) {
+                this.properties = properties;
                 return this;
             }
 
@@ -634,13 +730,83 @@ public class QueryJob extends Resource {
             InsightsQueryRequest other = (InsightsQueryRequest) o;
             return (
                 Objects.equals(domain, other.domain) &&
+                Objects.equals(properties, other.properties) &&
                 Objects.equals(query, other.query)
             );
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(domain, query);
+            return Objects.hash(domain, properties, query);
+        }
+    }
+
+    @JsonDeserialize(builder = InsightsQueryRequestProperties.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class InsightsQueryRequestProperties {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("timezone")
+        @Getter
+        private final String timezone;
+
+        private InsightsQueryRequestProperties(Builder builder) {
+            this.timezone = builder.timezone;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InsightsQueryRequestProperties fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(
+                jsonString,
+                InsightsQueryRequestProperties.class
+            );
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("timezone")
+            private String timezone;
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("timezone")
+            public Builder timezone(String timezone) {
+                this.timezone = timezone;
+                return this;
+            }
+
+            public InsightsQueryRequestProperties build() {
+                return new InsightsQueryRequestProperties(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            InsightsQueryRequestProperties other =
+                (InsightsQueryRequestProperties) o;
+            return (Objects.equals(timezone, other.timezone));
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(timezone);
         }
     }
 

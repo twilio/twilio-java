@@ -47,6 +47,7 @@ public class DialTest {
             .hangupOnStar(true)
             .timeLimit(1)
             .callerId("caller_id")
+            .callerDisplayName("caller_display_name")
             .record(Dial.Record.DO_NOT_RECORD)
             .trim(Dial.Trim.TRIM_SILENCE)
             .recordingStatusCallback(URI.create("https://example.com"))
@@ -65,7 +66,7 @@ public class DialTest {
 
         Assert.assertEquals(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
-            "<Dial action=\"https://example.com\" answerOnBridge=\"true\" callerId=\"caller_id\" events=\"call-progress-event\" hangupOnStar=\"true\" method=\"GET\" passports=\"passports\" record=\"do-not-record\" recordingConfigurationId=\"recording_configuration_id\" recordingStatusCallback=\"https://example.com\" recordingStatusCallbackEvent=\"in-progress\" recordingStatusCallbackMethod=\"GET\" recordingTrack=\"both\" referMethod=\"GET\" referUrl=\"https://example.com\" ringTone=\"at\" sequential=\"true\" timeLimit=\"1\" timeout=\"1\" trim=\"trim-silence\">number</Dial>",
+            "<Dial action=\"https://example.com\" answerOnBridge=\"true\" callerDisplayName=\"caller_display_name\" callerId=\"caller_id\" events=\"call-progress-event\" hangupOnStar=\"true\" method=\"GET\" passports=\"passports\" record=\"do-not-record\" recordingConfigurationId=\"recording_configuration_id\" recordingStatusCallback=\"https://example.com\" recordingStatusCallbackEvent=\"in-progress\" recordingStatusCallbackMethod=\"GET\" recordingTrack=\"both\" referMethod=\"GET\" referUrl=\"https://example.com\" ringTone=\"at\" sequential=\"true\" timeLimit=\"1\" timeout=\"1\" trim=\"trim-silence\">number</Dial>",
             elem.toXml()
         );
     }
@@ -283,6 +284,7 @@ public class DialTest {
             .hangupOnStar(true)
             .timeLimit(1)
             .callerId("caller_id")
+            .callerDisplayName("caller_display_name")
             .record(Dial.Record.DO_NOT_RECORD)
             .trim(Dial.Trim.TRIM_SILENCE)
             .recordingStatusCallback(URI.create("https://example.com"))
@@ -300,7 +302,7 @@ public class DialTest {
             .build();
 
         Assert.assertEquals(
-            Dial.Builder.fromXml("<Dial action=\"https://example.com\" answerOnBridge=\"true\" callerId=\"caller_id\" events=\"call-progress-event\" hangupOnStar=\"true\" method=\"GET\" passports=\"passports\" record=\"do-not-record\" recordingConfigurationId=\"recording_configuration_id\" recordingStatusCallback=\"https://example.com\" recordingStatusCallbackEvent=\"in-progress\" recordingStatusCallbackMethod=\"GET\" recordingTrack=\"both\" referMethod=\"GET\" referUrl=\"https://example.com\" ringTone=\"at\" sequential=\"true\" timeLimit=\"1\" timeout=\"1\" trim=\"trim-silence\">number</Dial>").build().toXml(),
+            Dial.Builder.fromXml("<Dial action=\"https://example.com\" answerOnBridge=\"true\" callerDisplayName=\"caller_display_name\" callerId=\"caller_id\" events=\"call-progress-event\" hangupOnStar=\"true\" method=\"GET\" passports=\"passports\" record=\"do-not-record\" recordingConfigurationId=\"recording_configuration_id\" recordingStatusCallback=\"https://example.com\" recordingStatusCallbackEvent=\"in-progress\" recordingStatusCallbackMethod=\"GET\" recordingTrack=\"both\" referMethod=\"GET\" referUrl=\"https://example.com\" ringTone=\"at\" sequential=\"true\" timeLimit=\"1\" timeout=\"1\" trim=\"trim-silence\">number</Dial>").build().toXml(),
             elem.toXml()
         );
     }

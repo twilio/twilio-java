@@ -61,6 +61,7 @@ public class ConversationRelay extends TwiML {
     private final Boolean turnDetection;
     private final String conversationId;
     private final String conversationConfiguration;
+    private final String turnMinSilence;
 
     /**
      * For XML Serialization/Deserialization
@@ -113,6 +114,7 @@ public class ConversationRelay extends TwiML {
         this.turnDetection = b.turnDetection;
         this.conversationId = b.conversationId;
         this.conversationConfiguration = b.conversationConfiguration;
+        this.turnMinSilence = b.turnMinSilence;
     }
 
     /**
@@ -240,6 +242,9 @@ public class ConversationRelay extends TwiML {
         }
         if (this.getConversationConfiguration() != null) {
             attrs.put("conversationConfiguration", this.getConversationConfiguration());
+        }
+        if (this.getTurnMinSilence() != null) {
+            attrs.put("turnMinSilence", this.getTurnMinSilence());
         }
 
         return attrs;
@@ -647,6 +652,15 @@ public class ConversationRelay extends TwiML {
     }
 
     /**
+     * Minimum duration of silence that indicates the end of a turn
+     *
+     * @return Minimum duration of silence that indicates the end of a turn
+     */
+    public String getTurnMinSilence() {
+        return turnMinSilence;
+    }
+
+    /**
      * Create a new {@code <ConversationRelay>} element
      */
     @JsonPOJOBuilder(withPrefix = "")
@@ -704,6 +718,7 @@ public class ConversationRelay extends TwiML {
         private Boolean turnDetection;
         private String conversationId;
         private String conversationConfiguration;
+        private String turnMinSilence;
 
         /**
          * URL of the remote service where the session is connected to
@@ -1080,11 +1095,29 @@ public class ConversationRelay extends TwiML {
         }
 
         /**
+         * Minimum duration of silence that indicates the end of a turn
+         */
+        @JacksonXmlProperty(isAttribute = true, localName = "turnMinSilence")
+        public Builder turnMinSilence(String turnMinSilence) {
+            this.turnMinSilence = turnMinSilence;
+            return this;
+        }
+
+        /**
          * Add a child {@code <Language>} element
          */
         @JacksonXmlProperty(isAttribute = false, localName = "Language")
         public Builder language(Language language) {
             this.children.add(language);
+            return this;
+        }
+
+        /**
+         * Add a child {@code <Failover>} element
+         */
+        @JacksonXmlProperty(isAttribute = false, localName = "Failover")
+        public Builder failover(Failover failover) {
+            this.children.add(failover);
             return this;
         }
 

@@ -52,6 +52,7 @@ public class VerificationCreator extends Creator<Verification> {
     private Boolean enableSnaClientToken;
     private Verification.RiskCheck riskCheck;
     private String tags;
+    private String riskTelemetryId;
 
     public VerificationCreator(
         final String pathServiceSid,
@@ -165,6 +166,13 @@ public class VerificationCreator extends Creator<Verification> {
 
     public VerificationCreator setTags(final String tags) {
         this.tags = tags;
+        return this;
+    }
+
+    public VerificationCreator setRiskTelemetryId(
+        final String riskTelemetryId
+    ) {
+        this.riskTelemetryId = riskTelemetryId;
         return this;
     }
 
@@ -396,6 +404,15 @@ public class VerificationCreator extends Creator<Verification> {
                 request,
                 "Tags",
                 tags,
+                ParameterType.URLENCODED
+            );
+        }
+
+        if (riskTelemetryId != null) {
+            Serializer.toString(
+                request,
+                "Risk.TelemetryId",
+                riskTelemetryId,
                 ParameterType.URLENCODED
             );
         }

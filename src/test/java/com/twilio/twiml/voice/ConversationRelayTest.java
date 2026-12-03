@@ -75,11 +75,12 @@ public class ConversationRelayTest {
             .turnDetection(true)
             .conversationId("conversation_id")
             .conversationConfiguration("conversation_configuration")
+            .turnMinSilence("turn_min_silence")
             .build();
 
         Assert.assertEquals(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
-            "<ConversationRelay applicationReconnect=\"true\" asrSmartFormat=\"true\" backgroundnoisereduction=\"backgroundNoiseReduction\" conversationConfiguration=\"conversation_configuration\" conversationId=\"conversation_id\" customerName=\"customer_name\" debug=\"debug\" deepgramsmartformat=\"deepgramSmartFormat\" dtmfDetection=\"true\" eagerEotThreshold=\"eager_eot_threshold\" echoPromptFiltering=\"true\" elevenlabsLanguageTextNormalization=\"true\" elevenlabsTextNormalization=\"elevenlabs_text_normalization\" events=\"events\" hints=\"hints\" ignorebackchannel=\"ignoreBackchannel\" includeInPrompt=\"include_in_prompt\" intelligenceService=\"intelligence_service\" interruptSensitivity=\"interrupt_sensitivity\" interruptible=\"interruptible\" language=\"language\" partialPromptOnHangup=\"true\" partialPrompts=\"true\" preemptible=\"true\" profanityFilter=\"true\" reportInputDuringAgentSpeech=\"true\" speechModel=\"speech_model\" speechtimeout=\"speechTimeout\" transcriptionLanguage=\"transcription_language\" transcriptionProvider=\"transcription_provider\" ttsLanguage=\"tts_language\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" turnDetection=\"true\" url=\"url\" voice=\"voice\" welcomeGreeting=\"welcome_greeting\" welcomeGreetingInterruptible=\"welcome_greeting_interruptible\"/>",
+            "<ConversationRelay applicationReconnect=\"true\" asrSmartFormat=\"true\" backgroundnoisereduction=\"backgroundNoiseReduction\" conversationConfiguration=\"conversation_configuration\" conversationId=\"conversation_id\" customerName=\"customer_name\" debug=\"debug\" deepgramsmartformat=\"deepgramSmartFormat\" dtmfDetection=\"true\" eagerEotThreshold=\"eager_eot_threshold\" echoPromptFiltering=\"true\" elevenlabsLanguageTextNormalization=\"true\" elevenlabsTextNormalization=\"elevenlabs_text_normalization\" events=\"events\" hints=\"hints\" ignorebackchannel=\"ignoreBackchannel\" includeInPrompt=\"include_in_prompt\" intelligenceService=\"intelligence_service\" interruptSensitivity=\"interrupt_sensitivity\" interruptible=\"interruptible\" language=\"language\" partialPromptOnHangup=\"true\" partialPrompts=\"true\" preemptible=\"true\" profanityFilter=\"true\" reportInputDuringAgentSpeech=\"true\" speechModel=\"speech_model\" speechtimeout=\"speechTimeout\" transcriptionLanguage=\"transcription_language\" transcriptionProvider=\"transcription_provider\" ttsLanguage=\"tts_language\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" turnDetection=\"true\" turnMinSilence=\"turn_min_silence\" url=\"url\" voice=\"voice\" welcomeGreeting=\"welcome_greeting\" welcomeGreetingInterruptible=\"welcome_greeting_interruptible\"/>",
             elem.toXml()
         );
     }
@@ -111,6 +112,8 @@ public class ConversationRelayTest {
                     .ttsLanguageTextNormalization(true)
                     .build());
 
+        builder.failover(new Failover.Builder().build());
+
         builder.parameter(new Parameter.Builder().name("name").value("value").build());
 
         ConversationRelay elem = builder.build();
@@ -119,6 +122,7 @@ public class ConversationRelayTest {
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
             "<ConversationRelay>" +
                 "<Language asrSmartFormat=\"true\" code=\"code\" hints=\"hints\" speechModel=\"speech_model\" transcriptionProvider=\"transcription_provider\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" voice=\"voice\"/>" +
+                "<Failover/>" +
                 "<Parameter name=\"name\" value=\"value\"/>" +
             "</ConversationRelay>",
             elem.toXml()
@@ -245,10 +249,11 @@ public class ConversationRelayTest {
             .turnDetection(true)
             .conversationId("conversation_id")
             .conversationConfiguration("conversation_configuration")
+            .turnMinSilence("turn_min_silence")
             .build();
 
         Assert.assertEquals(
-            ConversationRelay.Builder.fromXml("<ConversationRelay applicationReconnect=\"true\" asrSmartFormat=\"true\" backgroundnoisereduction=\"backgroundNoiseReduction\" conversationConfiguration=\"conversation_configuration\" conversationId=\"conversation_id\" customerName=\"customer_name\" debug=\"debug\" deepgramsmartformat=\"deepgramSmartFormat\" dtmfDetection=\"true\" eagerEotThreshold=\"eager_eot_threshold\" echoPromptFiltering=\"true\" elevenlabsLanguageTextNormalization=\"true\" elevenlabsTextNormalization=\"elevenlabs_text_normalization\" events=\"events\" hints=\"hints\" ignorebackchannel=\"ignoreBackchannel\" includeInPrompt=\"include_in_prompt\" intelligenceService=\"intelligence_service\" interruptSensitivity=\"interrupt_sensitivity\" interruptible=\"interruptible\" language=\"language\" partialPromptOnHangup=\"true\" partialPrompts=\"true\" preemptible=\"true\" profanityFilter=\"true\" reportInputDuringAgentSpeech=\"true\" speechModel=\"speech_model\" speechtimeout=\"speechTimeout\" transcriptionLanguage=\"transcription_language\" transcriptionProvider=\"transcription_provider\" ttsLanguage=\"tts_language\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" turnDetection=\"true\" url=\"url\" voice=\"voice\" welcomeGreeting=\"welcome_greeting\" welcomeGreetingInterruptible=\"welcome_greeting_interruptible\"/>").build().toXml(),
+            ConversationRelay.Builder.fromXml("<ConversationRelay applicationReconnect=\"true\" asrSmartFormat=\"true\" backgroundnoisereduction=\"backgroundNoiseReduction\" conversationConfiguration=\"conversation_configuration\" conversationId=\"conversation_id\" customerName=\"customer_name\" debug=\"debug\" deepgramsmartformat=\"deepgramSmartFormat\" dtmfDetection=\"true\" eagerEotThreshold=\"eager_eot_threshold\" echoPromptFiltering=\"true\" elevenlabsLanguageTextNormalization=\"true\" elevenlabsTextNormalization=\"elevenlabs_text_normalization\" events=\"events\" hints=\"hints\" ignorebackchannel=\"ignoreBackchannel\" includeInPrompt=\"include_in_prompt\" intelligenceService=\"intelligence_service\" interruptSensitivity=\"interrupt_sensitivity\" interruptible=\"interruptible\" language=\"language\" partialPromptOnHangup=\"true\" partialPrompts=\"true\" preemptible=\"true\" profanityFilter=\"true\" reportInputDuringAgentSpeech=\"true\" speechModel=\"speech_model\" speechtimeout=\"speechTimeout\" transcriptionLanguage=\"transcription_language\" transcriptionProvider=\"transcription_provider\" ttsLanguage=\"tts_language\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" turnDetection=\"true\" turnMinSilence=\"turn_min_silence\" url=\"url\" voice=\"voice\" welcomeGreeting=\"welcome_greeting\" welcomeGreetingInterruptible=\"welcome_greeting_interruptible\"/>").build().toXml(),
             elem.toXml()
         );
     }
@@ -269,6 +274,8 @@ public class ConversationRelayTest {
                     .ttsLanguageTextNormalization(true)
                     .build());
 
+        builder.failover(new Failover.Builder().build());
+
         builder.parameter(new Parameter.Builder().name("name").value("value").build());
 
         final ConversationRelay elem = builder.build();
@@ -276,6 +283,7 @@ public class ConversationRelayTest {
         Assert.assertEquals(
             ConversationRelay.Builder.fromXml("<ConversationRelay>" +
                 "<Language asrSmartFormat=\"true\" code=\"code\" hints=\"hints\" speechModel=\"speech_model\" transcriptionProvider=\"transcription_provider\" ttsLanguageTextNormalization=\"true\" ttsProvider=\"tts_provider\" ttsTextNormalization=\"tts_text_normalization\" voice=\"voice\"/>" +
+                "<Failover/>" +
                 "<Parameter name=\"name\" value=\"value\"/>" +
             "</ConversationRelay>").build().toXml(),
             elem.toXml()
@@ -288,6 +296,8 @@ public class ConversationRelayTest {
 
         builder.language(new Language.Builder().build());
 
+        builder.failover(new Failover.Builder().build());
+
         builder.parameter(new Parameter.Builder().build());
 
         final ConversationRelay elem = builder.build();
@@ -295,6 +305,7 @@ public class ConversationRelayTest {
         Assert.assertEquals(
             ConversationRelay.Builder.fromXml("<ConversationRelay>" +
                 "<Language/>" +
+                "<Failover/>" +
                 "<Parameter/>" +
             "</ConversationRelay>").build().toXml(),
             elem.toXml()

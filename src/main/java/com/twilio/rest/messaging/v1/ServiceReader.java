@@ -36,11 +36,23 @@ import java.io.InputStream;
 public class ServiceReader extends Reader<Service> {
 
     private Long pageSize;
+    private String friendlyNameQuery;
+    private String senderSidQuery;
 
     public ServiceReader() {}
 
     public ServiceReader setPageSize(final Long pageSize) {
         this.pageSize = pageSize;
+        return this;
+    }
+
+    public ServiceReader setFriendlyNameQuery(final String friendlyNameQuery) {
+        this.friendlyNameQuery = friendlyNameQuery;
+        return this;
+    }
+
+    public ServiceReader setSenderSidQuery(final String senderSidQuery) {
+        this.senderSidQuery = senderSidQuery;
         return this;
     }
 
@@ -191,6 +203,24 @@ public class ServiceReader extends Reader<Service> {
                 request,
                 "PageSize",
                 pageSize,
+                ParameterType.QUERY
+            );
+        }
+
+        if (friendlyNameQuery != null) {
+            Serializer.toString(
+                request,
+                "FriendlyNameQuery",
+                friendlyNameQuery,
+                ParameterType.QUERY
+            );
+        }
+
+        if (senderSidQuery != null) {
+            Serializer.toString(
+                request,
+                "SenderSidQuery",
+                senderSidQuery,
                 ParameterType.QUERY
             );
         }

@@ -159,6 +159,15 @@ public class RequestValidatorTest {
 
 
     @Test
+    public void testValidateAddsPortWss() {
+        String url = "wss://mycompany.com/stream?foo=1&bar=2";
+        String expectedSignature = "yY9YPru8dZswlkDgsb77K5e8UJ0="; // hash of wss uri with port 443
+        boolean isValid = validator.validate(url, new HashMap<>(), expectedSignature);
+
+        Assert.assertTrue("Validator did not add port 443 to wss url", isValid);
+    }
+
+    @Test
     public void testValidateWithEmptyParams() {
         // Test with no form parameters - empty map
         Map<String, String> emptyParams = new HashMap<>();

@@ -196,10 +196,22 @@ public class RequestValidator {
             if (parsedUrl.getPort() != -1) {
                 return url;
             }
-            int port = Objects.equals(parsedUrl.getScheme(), "https") ? 443 : 80;
-            return updatePort(parsedUrl, port);
+            return updatePort(parsedUrl, defaultPort(parsedUrl.getScheme()));
         } catch (Exception e) {
             return url;
+        }
+    }
+
+    private static int defaultPort(String scheme) {
+        if (scheme == null) {
+            return 80;
+        }
+        switch (scheme) {
+            case "https":
+            case "wss":
+                return 443;
+            default:
+                return 80;
         }
     }
 

@@ -979,6 +979,11 @@ public class Knowledge extends Resource {
         private final List<KnowledgeErrorGroup> errors;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("urlFilters")
+        @Getter
+        private final WebUrlFilters urlFilters;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("fileName")
         @Getter
         private final String fileName;
@@ -1012,6 +1017,7 @@ public class Knowledge extends Resource {
             this.crawlDepth = builder.crawlDepth;
             this.crawlPeriod = builder.crawlPeriod;
             this.errors = builder.errors;
+            this.urlFilters = builder.urlFilters;
             this.fileName = builder.fileName;
             this.fileSize = builder.fileSize;
             this.mimeType = builder.mimeType;
@@ -1051,6 +1057,9 @@ public class Knowledge extends Resource {
 
             @JsonProperty("errors")
             private List<KnowledgeErrorGroup> errors;
+
+            @JsonProperty("urlFilters")
+            private WebUrlFilters urlFilters;
 
             @JsonProperty("fileName")
             private String fileName;
@@ -1110,6 +1119,13 @@ public class Knowledge extends Resource {
             @JsonProperty("errors")
             public Builder errors(List<KnowledgeErrorGroup> errors) {
                 this.errors = errors;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("urlFilters")
+            public Builder urlFilters(WebUrlFilters urlFilters) {
+                this.urlFilters = urlFilters;
                 return this;
             }
 
@@ -1175,6 +1191,7 @@ public class Knowledge extends Resource {
                 Objects.equals(crawlDepth, other.crawlDepth) &&
                 Objects.equals(crawlPeriod, other.crawlPeriod) &&
                 Objects.equals(errors, other.errors) &&
+                Objects.equals(urlFilters, other.urlFilters) &&
                 Objects.equals(fileName, other.fileName) &&
                 Objects.equals(fileSize, other.fileSize) &&
                 Objects.equals(mimeType, other.mimeType) &&
@@ -1192,6 +1209,7 @@ public class Knowledge extends Resource {
                 crawlDepth,
                 crawlPeriod,
                 errors,
+                urlFilters,
                 fileName,
                 fileSize,
                 mimeType,
@@ -1504,6 +1522,90 @@ public class Knowledge extends Resource {
         @Override
         public int hashCode() {
             return Objects.hash(title, instances);
+        }
+    }
+
+    @JsonDeserialize(builder = WebUrlFilters.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class WebUrlFilters {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("includePatterns")
+        @Getter
+        private final List<String> includePatterns;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("excludePatterns")
+        @Getter
+        private final List<String> excludePatterns;
+
+        private WebUrlFilters(Builder builder) {
+            this.includePatterns = builder.includePatterns;
+            this.excludePatterns = builder.excludePatterns;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static WebUrlFilters fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, WebUrlFilters.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("includePatterns")
+            private List<String> includePatterns;
+
+            @JsonProperty("excludePatterns")
+            private List<String> excludePatterns;
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("includePatterns")
+            public Builder includePatterns(List<String> includePatterns) {
+                this.includePatterns = includePatterns;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("excludePatterns")
+            public Builder excludePatterns(List<String> excludePatterns) {
+                this.excludePatterns = excludePatterns;
+                return this;
+            }
+
+            public WebUrlFilters build() {
+                return new WebUrlFilters(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            WebUrlFilters other = (WebUrlFilters) o;
+            return (
+                Objects.equals(includePatterns, other.includePatterns) &&
+                Objects.equals(excludePatterns, other.excludePatterns)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(includePatterns, excludePatterns);
         }
     }
 

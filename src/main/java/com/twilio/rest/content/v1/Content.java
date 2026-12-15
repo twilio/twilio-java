@@ -97,6 +97,27 @@ public class Content extends Resource {
         }
     }
 
+    public enum Type {
+        ORDER_DETAILS("ORDER_DETAILS"),
+        ORDER_STATUS("ORDER_STATUS");
+
+        private final String value;
+
+        private Type(final String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String toString() {
+            return value;
+        }
+
+        @JsonCreator
+        public static Type forValue(final String value) {
+            return Promoter.enumFromString(value, Type.values());
+        }
+    }
+
     public enum AuthenticationActionType {
         COPY_CODE("COPY_CODE");
 
@@ -415,6 +436,11 @@ public class Content extends Resource {
         private final TwilioSchedule twilioSchedule;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("twilio/pay")
+        @Getter
+        private final TwilioPay twilioPay;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("whatsapp/card")
         @Getter
         private final WhatsappCard whatsappCard;
@@ -441,6 +467,7 @@ public class Content extends Resource {
             this.twilioCarousel = builder.twilioCarousel;
             this.twilioFlows = builder.twilioFlows;
             this.twilioSchedule = builder.twilioSchedule;
+            this.twilioPay = builder.twilioPay;
             this.whatsappCard = builder.whatsappCard;
             this.whatsappAuthentication = builder.whatsappAuthentication;
             this.whatsappFlows = builder.whatsappFlows;
@@ -491,6 +518,9 @@ public class Content extends Resource {
 
             @JsonProperty("twilio/schedule")
             private TwilioSchedule twilioSchedule;
+
+            @JsonProperty("twilio/pay")
+            private TwilioPay twilioPay;
 
             @JsonProperty("whatsapp/card")
             private WhatsappCard whatsappCard;
@@ -581,6 +611,13 @@ public class Content extends Resource {
             }
 
             @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("twilio/pay")
+            public Builder twilioPay(TwilioPay twilioPay) {
+                this.twilioPay = twilioPay;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
             @JsonProperty("whatsapp/card")
             public Builder whatsappCard(WhatsappCard whatsappCard) {
                 this.whatsappCard = whatsappCard;
@@ -631,6 +668,7 @@ public class Content extends Resource {
                 Objects.equals(twilioCarousel, other.twilioCarousel) &&
                 Objects.equals(twilioFlows, other.twilioFlows) &&
                 Objects.equals(twilioSchedule, other.twilioSchedule) &&
+                Objects.equals(twilioPay, other.twilioPay) &&
                 Objects.equals(whatsappCard, other.whatsappCard) &&
                 Objects.equals(
                     whatsappAuthentication,
@@ -654,6 +692,7 @@ public class Content extends Resource {
                 twilioCarousel,
                 twilioFlows,
                 twilioSchedule,
+                twilioPay,
                 whatsappCard,
                 whatsappAuthentication,
                 whatsappFlows
@@ -1078,6 +1117,357 @@ public class Content extends Resource {
         @Override
         public int hashCode() {
             return Objects.hash(body, footer, media, headerText, actions);
+        }
+    }
+
+    @JsonDeserialize(builder = TwilioPay.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class TwilioPay {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("payment_id")
+        @Getter
+        private final String paymentId;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("body")
+        @Getter
+        private final String body;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("merchant_name")
+        @Getter
+        private final String merchantName;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("merchant_identifier")
+        @Getter
+        private final String merchantIdentifier;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("country_code")
+        @Getter
+        private final String countryCode;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("currency_code")
+        @Getter
+        private final String currencyCode;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("items")
+        @Getter
+        private final String items;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("payment_url")
+        @Getter
+        private final String paymentUrl;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("pix")
+        @Getter
+        private final PayPix pix;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("boleto")
+        @Getter
+        private final PayBoleto boleto;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("payment_link")
+        @Getter
+        private final PayPaymentLink paymentLink;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("payment_offsite_card")
+        @Getter
+        private final PayPaymentOffsiteCard paymentOffsiteCard;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("order_expiration")
+        @Getter
+        private final String orderExpiration;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("order_expiration_description")
+        @Getter
+        private final String orderExpirationDescription;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("subtotal_amount")
+        @Getter
+        private final String subtotalAmount;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("total_label")
+        @Getter
+        private final String totalLabel;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("total_amount")
+        @Getter
+        private final String totalAmount;
+
+        private TwilioPay(Builder builder) {
+            this.paymentId = builder.paymentId;
+            this.body = builder.body;
+            this.merchantName = builder.merchantName;
+            this.merchantIdentifier = builder.merchantIdentifier;
+            this.countryCode = builder.countryCode;
+            this.currencyCode = builder.currencyCode;
+            this.items = builder.items;
+            this.paymentUrl = builder.paymentUrl;
+            this.pix = builder.pix;
+            this.boleto = builder.boleto;
+            this.paymentLink = builder.paymentLink;
+            this.paymentOffsiteCard = builder.paymentOffsiteCard;
+            this.orderExpiration = builder.orderExpiration;
+            this.orderExpirationDescription =
+                builder.orderExpirationDescription;
+            this.subtotalAmount = builder.subtotalAmount;
+            this.totalLabel = builder.totalLabel;
+            this.totalAmount = builder.totalAmount;
+        }
+
+        public static Builder builder(
+            final String paymentId,
+            final String body,
+            final String merchantName,
+            final String countryCode,
+            final String currencyCode,
+            final String items,
+            final String totalAmount
+        ) {
+            return new Builder(
+                paymentId,
+                body,
+                merchantName,
+                countryCode,
+                currencyCode,
+                items,
+                totalAmount
+            );
+        }
+
+        public static TwilioPay fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, TwilioPay.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("payment_id")
+            private String paymentId;
+
+            @JsonProperty("body")
+            private String body;
+
+            @JsonProperty("merchant_name")
+            private String merchantName;
+
+            @JsonProperty("merchant_identifier")
+            private String merchantIdentifier;
+
+            @JsonProperty("country_code")
+            private String countryCode;
+
+            @JsonProperty("currency_code")
+            private String currencyCode;
+
+            @JsonProperty("items")
+            private String items;
+
+            @JsonProperty("payment_url")
+            private String paymentUrl;
+
+            @JsonProperty("pix")
+            private PayPix pix;
+
+            @JsonProperty("boleto")
+            private PayBoleto boleto;
+
+            @JsonProperty("payment_link")
+            private PayPaymentLink paymentLink;
+
+            @JsonProperty("payment_offsite_card")
+            private PayPaymentOffsiteCard paymentOffsiteCard;
+
+            @JsonProperty("order_expiration")
+            private String orderExpiration;
+
+            @JsonProperty("order_expiration_description")
+            private String orderExpirationDescription;
+
+            @JsonProperty("subtotal_amount")
+            private String subtotalAmount;
+
+            @JsonProperty("total_label")
+            private String totalLabel;
+
+            @JsonProperty("total_amount")
+            private String totalAmount;
+
+            @JsonCreator
+            public Builder(
+                @JsonProperty("payment_id") final String paymentId,
+                @JsonProperty("body") final String body,
+                @JsonProperty("merchant_name") final String merchantName,
+                @JsonProperty("country_code") final String countryCode,
+                @JsonProperty("currency_code") final String currencyCode,
+                @JsonProperty("items") final String items,
+                @JsonProperty("total_amount") final String totalAmount
+            ) {
+                this.paymentId = paymentId;
+                this.body = body;
+                this.merchantName = merchantName;
+                this.countryCode = countryCode;
+                this.currencyCode = currencyCode;
+                this.items = items;
+                this.totalAmount = totalAmount;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("merchant_identifier")
+            public Builder merchantIdentifier(String merchantIdentifier) {
+                this.merchantIdentifier = merchantIdentifier;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("payment_url")
+            public Builder paymentUrl(String paymentUrl) {
+                this.paymentUrl = paymentUrl;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("pix")
+            public Builder pix(PayPix pix) {
+                this.pix = pix;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("boleto")
+            public Builder boleto(PayBoleto boleto) {
+                this.boleto = boleto;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("payment_link")
+            public Builder paymentLink(PayPaymentLink paymentLink) {
+                this.paymentLink = paymentLink;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("payment_offsite_card")
+            public Builder paymentOffsiteCard(
+                PayPaymentOffsiteCard paymentOffsiteCard
+            ) {
+                this.paymentOffsiteCard = paymentOffsiteCard;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("order_expiration")
+            public Builder orderExpiration(String orderExpiration) {
+                this.orderExpiration = orderExpiration;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("order_expiration_description")
+            public Builder orderExpirationDescription(
+                String orderExpirationDescription
+            ) {
+                this.orderExpirationDescription = orderExpirationDescription;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("subtotal_amount")
+            public Builder subtotalAmount(String subtotalAmount) {
+                this.subtotalAmount = subtotalAmount;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("total_label")
+            public Builder totalLabel(String totalLabel) {
+                this.totalLabel = totalLabel;
+                return this;
+            }
+
+            public TwilioPay build() {
+                return new TwilioPay(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            TwilioPay other = (TwilioPay) o;
+            return (
+                Objects.equals(paymentId, other.paymentId) &&
+                Objects.equals(body, other.body) &&
+                Objects.equals(merchantName, other.merchantName) &&
+                Objects.equals(merchantIdentifier, other.merchantIdentifier) &&
+                Objects.equals(countryCode, other.countryCode) &&
+                Objects.equals(currencyCode, other.currencyCode) &&
+                Objects.equals(items, other.items) &&
+                Objects.equals(paymentUrl, other.paymentUrl) &&
+                Objects.equals(pix, other.pix) &&
+                Objects.equals(boleto, other.boleto) &&
+                Objects.equals(paymentLink, other.paymentLink) &&
+                Objects.equals(paymentOffsiteCard, other.paymentOffsiteCard) &&
+                Objects.equals(orderExpiration, other.orderExpiration) &&
+                Objects.equals(
+                    orderExpirationDescription,
+                    other.orderExpirationDescription
+                ) &&
+                Objects.equals(subtotalAmount, other.subtotalAmount) &&
+                Objects.equals(totalLabel, other.totalLabel) &&
+                Objects.equals(totalAmount, other.totalAmount)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(
+                paymentId,
+                body,
+                merchantName,
+                merchantIdentifier,
+                countryCode,
+                currencyCode,
+                items,
+                paymentUrl,
+                pix,
+                boleto,
+                paymentLink,
+                paymentOffsiteCard,
+                orderExpiration,
+                orderExpirationDescription,
+                subtotalAmount,
+                totalLabel,
+                totalAmount
+            );
         }
     }
 
@@ -1979,6 +2369,105 @@ public class Content extends Resource {
         }
     }
 
+    @JsonDeserialize(builder = PayBoleto.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class PayBoleto {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("type")
+        @Getter
+        private final Content.Type type;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("digitable_line")
+        @Getter
+        private final String digitableLine;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("status")
+        @Getter
+        private final String status;
+
+        private PayBoleto(Builder builder) {
+            this.type = builder.type;
+            this.digitableLine = builder.digitableLine;
+            this.status = builder.status;
+        }
+
+        public static Builder builder(final Content.Type type) {
+            return new Builder(type);
+        }
+
+        public static PayBoleto fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, PayBoleto.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("type")
+            private Content.Type type;
+
+            @JsonProperty("digitable_line")
+            private String digitableLine;
+
+            @JsonProperty("status")
+            private String status;
+
+            @JsonCreator
+            public Builder(@JsonProperty("type") final Content.Type type) {
+                this.type = type;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("digitable_line")
+            public Builder digitableLine(String digitableLine) {
+                this.digitableLine = digitableLine;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("status")
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            public PayBoleto build() {
+                return new PayBoleto(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            PayBoleto other = (PayBoleto) o;
+            return (
+                Objects.equals(type, other.type) &&
+                Objects.equals(digitableLine, other.digitableLine) &&
+                Objects.equals(status, other.status)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(type, digitableLine, status);
+        }
+    }
+
     @JsonDeserialize(builder = TwilioFlows.Builder.class)
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -2210,6 +2699,88 @@ public class Content extends Resource {
         }
     }
 
+    @JsonDeserialize(builder = PayOffsiteCardPay.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class PayOffsiteCardPay {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("last_four_digits")
+        @Getter
+        private final String lastFourDigits;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("credential_id")
+        @Getter
+        private final String credentialId;
+
+        private PayOffsiteCardPay(Builder builder) {
+            this.lastFourDigits = builder.lastFourDigits;
+            this.credentialId = builder.credentialId;
+        }
+
+        public static Builder builder(
+            final String lastFourDigits,
+            final String credentialId
+        ) {
+            return new Builder(lastFourDigits, credentialId);
+        }
+
+        public static PayOffsiteCardPay fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, PayOffsiteCardPay.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("last_four_digits")
+            private String lastFourDigits;
+
+            @JsonProperty("credential_id")
+            private String credentialId;
+
+            @JsonCreator
+            public Builder(
+                @JsonProperty("last_four_digits") final String lastFourDigits,
+                @JsonProperty("credential_id") final String credentialId
+            ) {
+                this.lastFourDigits = lastFourDigits;
+                this.credentialId = credentialId;
+            }
+
+            public PayOffsiteCardPay build() {
+                return new PayOffsiteCardPay(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            PayOffsiteCardPay other = (PayOffsiteCardPay) o;
+            return (
+                Objects.equals(lastFourDigits, other.lastFourDigits) &&
+                Objects.equals(credentialId, other.credentialId)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(lastFourDigits, credentialId);
+        }
+    }
+
     @JsonDeserialize(builder = WhatsappFlows.Builder.class)
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -2401,6 +2972,137 @@ public class Content extends Resource {
                 flowFirstPageId,
                 isFlowFirstPageEndpoint
             );
+        }
+    }
+
+    @JsonDeserialize(builder = PayPix.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class PayPix {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("type")
+        @Getter
+        private final Content.Type type;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("code")
+        @Getter
+        private final String code;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("key")
+        @Getter
+        private final String key;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("key_type")
+        @Getter
+        private final String keyType;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("status")
+        @Getter
+        private final String status;
+
+        private PayPix(Builder builder) {
+            this.type = builder.type;
+            this.code = builder.code;
+            this.key = builder.key;
+            this.keyType = builder.keyType;
+            this.status = builder.status;
+        }
+
+        public static Builder builder(final Content.Type type) {
+            return new Builder(type);
+        }
+
+        public static PayPix fromJson(String jsonString, ObjectMapper mapper)
+            throws IOException {
+            return mapper.readValue(jsonString, PayPix.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("type")
+            private Content.Type type;
+
+            @JsonProperty("code")
+            private String code;
+
+            @JsonProperty("key")
+            private String key;
+
+            @JsonProperty("key_type")
+            private String keyType;
+
+            @JsonProperty("status")
+            private String status;
+
+            @JsonCreator
+            public Builder(@JsonProperty("type") final Content.Type type) {
+                this.type = type;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("code")
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("key")
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("key_type")
+            public Builder keyType(String keyType) {
+                this.keyType = keyType;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("status")
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            public PayPix build() {
+                return new PayPix(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            PayPix other = (PayPix) o;
+            return (
+                Objects.equals(type, other.type) &&
+                Objects.equals(code, other.code) &&
+                Objects.equals(key, other.key) &&
+                Objects.equals(keyType, other.keyType) &&
+                Objects.equals(status, other.status)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(type, code, key, keyType, status);
         }
     }
 
@@ -3499,6 +4201,105 @@ public class Content extends Resource {
         }
     }
 
+    @JsonDeserialize(builder = PayPaymentLink.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class PayPaymentLink {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("type")
+        @Getter
+        private final Content.Type type;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("uri")
+        @Getter
+        private final String uri;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("status")
+        @Getter
+        private final String status;
+
+        private PayPaymentLink(Builder builder) {
+            this.type = builder.type;
+            this.uri = builder.uri;
+            this.status = builder.status;
+        }
+
+        public static Builder builder(final Content.Type type) {
+            return new Builder(type);
+        }
+
+        public static PayPaymentLink fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, PayPaymentLink.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("type")
+            private Content.Type type;
+
+            @JsonProperty("uri")
+            private String uri;
+
+            @JsonProperty("status")
+            private String status;
+
+            @JsonCreator
+            public Builder(@JsonProperty("type") final Content.Type type) {
+                this.type = type;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("uri")
+            public Builder uri(String uri) {
+                this.uri = uri;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("status")
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            public PayPaymentLink build() {
+                return new PayPaymentLink(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            PayPaymentLink other = (PayPaymentLink) o;
+            return (
+                Objects.equals(type, other.type) &&
+                Objects.equals(uri, other.uri) &&
+                Objects.equals(status, other.status)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(type, uri, status);
+        }
+    }
+
     @JsonDeserialize(builder = TwilioLocation.Builder.class)
     @JsonIgnoreProperties(ignoreUnknown = true)
     @JsonInclude(JsonInclude.Include.NON_EMPTY)
@@ -3723,6 +4524,90 @@ public class Content extends Resource {
         @Override
         public int hashCode() {
             return Objects.hash(id, item, description);
+        }
+    }
+
+    @JsonDeserialize(builder = PayPaymentOffsiteCard.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class PayPaymentOffsiteCard {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("type")
+        @Getter
+        private final Content.Type type;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("offsite_card_pay")
+        @Getter
+        private final PayOffsiteCardPay offsiteCardPay;
+
+        private PayPaymentOffsiteCard(Builder builder) {
+            this.type = builder.type;
+            this.offsiteCardPay = builder.offsiteCardPay;
+        }
+
+        public static Builder builder(
+            final Content.Type type,
+            final PayOffsiteCardPay offsiteCardPay
+        ) {
+            return new Builder(type, offsiteCardPay);
+        }
+
+        public static PayPaymentOffsiteCard fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, PayPaymentOffsiteCard.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("type")
+            private Content.Type type;
+
+            @JsonProperty("offsite_card_pay")
+            private PayOffsiteCardPay offsiteCardPay;
+
+            @JsonCreator
+            public Builder(
+                @JsonProperty("type") final Content.Type type,
+                @JsonProperty(
+                    "offsite_card_pay"
+                ) final PayOffsiteCardPay offsiteCardPay
+            ) {
+                this.type = type;
+                this.offsiteCardPay = offsiteCardPay;
+            }
+
+            public PayPaymentOffsiteCard build() {
+                return new PayPaymentOffsiteCard(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            PayPaymentOffsiteCard other = (PayPaymentOffsiteCard) o;
+            return (
+                Objects.equals(type, other.type) &&
+                Objects.equals(offsiteCardPay, other.offsiteCardPay)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(type, offsiteCardPay);
         }
     }
 

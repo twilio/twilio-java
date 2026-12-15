@@ -1588,6 +1588,11 @@ public class Configuration extends Resource {
         private final Boolean memoryExtractionEnabled;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("redactionConfigurationId")
+        @Getter
+        private final String redactionConfigurationId;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("conversationsV1Bridge")
         @Getter
         private final CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
@@ -1602,6 +1607,7 @@ public class Configuration extends Resource {
             this.intelligenceConfigurationIds =
                 builder.intelligenceConfigurationIds;
             this.memoryExtractionEnabled = builder.memoryExtractionEnabled;
+            this.redactionConfigurationId = builder.redactionConfigurationId;
             this.conversationsV1Bridge = builder.conversationsV1Bridge;
         }
 
@@ -1665,6 +1671,9 @@ public class Configuration extends Resource {
             @JsonProperty("memoryExtractionEnabled")
             private Boolean memoryExtractionEnabled;
 
+            @JsonProperty("redactionConfigurationId")
+            private String redactionConfigurationId;
+
             @JsonProperty("conversationsV1Bridge")
             private CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
 
@@ -1722,6 +1731,15 @@ public class Configuration extends Resource {
             }
 
             @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("redactionConfigurationId")
+            public Builder redactionConfigurationId(
+                String redactionConfigurationId
+            ) {
+                this.redactionConfigurationId = redactionConfigurationId;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
             @JsonProperty("conversationsV1Bridge")
             public Builder conversationsV1Bridge(
                 CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge
@@ -1765,6 +1783,10 @@ public class Configuration extends Resource {
                     other.memoryExtractionEnabled
                 ) &&
                 Objects.equals(
+                    redactionConfigurationId,
+                    other.redactionConfigurationId
+                ) &&
+                Objects.equals(
                     conversationsV1Bridge,
                     other.conversationsV1Bridge
                 )
@@ -1782,6 +1804,7 @@ public class Configuration extends Resource {
                 statusCallbacks,
                 intelligenceConfigurationIds,
                 memoryExtractionEnabled,
+                redactionConfigurationId,
                 conversationsV1Bridge
             );
         }
@@ -1927,6 +1950,11 @@ public class Configuration extends Resource {
         private final Boolean memoryExtractionEnabled;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("redactionConfigurationId")
+        @Getter
+        private final String redactionConfigurationId;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("conversationsV1Bridge")
         @Getter
         private final PatchConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
@@ -1941,6 +1969,7 @@ public class Configuration extends Resource {
             this.intelligenceConfigurationIds =
                 builder.intelligenceConfigurationIds;
             this.memoryExtractionEnabled = builder.memoryExtractionEnabled;
+            this.redactionConfigurationId = builder.redactionConfigurationId;
             this.conversationsV1Bridge = builder.conversationsV1Bridge;
         }
 
@@ -1990,6 +2019,9 @@ public class Configuration extends Resource {
 
             @JsonProperty("memoryExtractionEnabled")
             private Boolean memoryExtractionEnabled;
+
+            @JsonProperty("redactionConfigurationId")
+            private String redactionConfigurationId;
 
             @JsonProperty("conversationsV1Bridge")
             private PatchConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
@@ -2065,6 +2097,15 @@ public class Configuration extends Resource {
             }
 
             @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("redactionConfigurationId")
+            public Builder redactionConfigurationId(
+                String redactionConfigurationId
+            ) {
+                this.redactionConfigurationId = redactionConfigurationId;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
             @JsonProperty("conversationsV1Bridge")
             public Builder conversationsV1Bridge(
                 PatchConfigurationRequestConversationsV1Bridge conversationsV1Bridge
@@ -2108,6 +2149,10 @@ public class Configuration extends Resource {
                     other.memoryExtractionEnabled
                 ) &&
                 Objects.equals(
+                    redactionConfigurationId,
+                    other.redactionConfigurationId
+                ) &&
+                Objects.equals(
                     conversationsV1Bridge,
                     other.conversationsV1Bridge
                 )
@@ -2125,6 +2170,7 @@ public class Configuration extends Resource {
                 statusCallbacks,
                 intelligenceConfigurationIds,
                 memoryExtractionEnabled,
+                redactionConfigurationId,
                 conversationsV1Bridge
             );
         }
@@ -2469,6 +2515,11 @@ public class Configuration extends Resource {
         private final Boolean memoryExtractionEnabled;
 
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("redactionConfigurationId")
+        @Getter
+        private final String redactionConfigurationId;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
         @JsonProperty("conversationsV1Bridge")
         @Getter
         private final CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
@@ -2483,6 +2534,7 @@ public class Configuration extends Resource {
             this.intelligenceConfigurationIds =
                 builder.intelligenceConfigurationIds;
             this.memoryExtractionEnabled = builder.memoryExtractionEnabled;
+            this.redactionConfigurationId = builder.redactionConfigurationId;
             this.conversationsV1Bridge = builder.conversationsV1Bridge;
         }
 
@@ -2543,6 +2595,9 @@ public class Configuration extends Resource {
             @JsonProperty("memoryExtractionEnabled")
             private Boolean memoryExtractionEnabled;
 
+            @JsonProperty("redactionConfigurationId")
+            private String redactionConfigurationId;
+
             @JsonProperty("conversationsV1Bridge")
             private CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge;
 
@@ -2602,6 +2657,15 @@ public class Configuration extends Resource {
             }
 
             @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("redactionConfigurationId")
+            public Builder redactionConfigurationId(
+                String redactionConfigurationId
+            ) {
+                this.redactionConfigurationId = redactionConfigurationId;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
             @JsonProperty("conversationsV1Bridge")
             public Builder conversationsV1Bridge(
                 CreateConfigurationRequestConversationsV1Bridge conversationsV1Bridge
@@ -2645,6 +2709,10 @@ public class Configuration extends Resource {
                     other.memoryExtractionEnabled
                 ) &&
                 Objects.equals(
+                    redactionConfigurationId,
+                    other.redactionConfigurationId
+                ) &&
+                Objects.equals(
                     conversationsV1Bridge,
                     other.conversationsV1Bridge
                 )
@@ -2662,6 +2730,7 @@ public class Configuration extends Resource {
                 statusCallbacks,
                 intelligenceConfigurationIds,
                 memoryExtractionEnabled,
+                redactionConfigurationId,
                 conversationsV1Bridge
             );
         }

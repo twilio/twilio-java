@@ -58,6 +58,9 @@ public class ServiceUpdater extends Updater<Service> {
     private String passkeysAuthenticatorAttachment;
     private String passkeysDiscoverableCredentials;
     private String passkeysUserVerification;
+    private String emailFrom;
+    private String emailFromName;
+    private String emailTemplateId;
     private Boolean verifyEventSubscriptionEnabled;
 
     public ServiceUpdater(final String pathSid) {
@@ -214,6 +217,21 @@ public class ServiceUpdater extends Updater<Service> {
         final String passkeysUserVerification
     ) {
         this.passkeysUserVerification = passkeysUserVerification;
+        return this;
+    }
+
+    public ServiceUpdater setEmailFrom(final String emailFrom) {
+        this.emailFrom = emailFrom;
+        return this;
+    }
+
+    public ServiceUpdater setEmailFromName(final String emailFromName) {
+        this.emailFromName = emailFromName;
+        return this;
+    }
+
+    public ServiceUpdater setEmailTemplateId(final String emailTemplateId) {
+        this.emailTemplateId = emailTemplateId;
         return this;
     }
 
@@ -504,6 +522,33 @@ public class ServiceUpdater extends Updater<Service> {
                 request,
                 "Passkeys.UserVerification",
                 passkeysUserVerification,
+                ParameterType.URLENCODED
+            );
+        }
+
+        if (emailFrom != null) {
+            Serializer.toString(
+                request,
+                "Email.From",
+                emailFrom,
+                ParameterType.URLENCODED
+            );
+        }
+
+        if (emailFromName != null) {
+            Serializer.toString(
+                request,
+                "Email.FromName",
+                emailFromName,
+                ParameterType.URLENCODED
+            );
+        }
+
+        if (emailTemplateId != null) {
+            Serializer.toString(
+                request,
+                "Email.TemplateId",
+                emailTemplateId,
                 ParameterType.URLENCODED
             );
         }

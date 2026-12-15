@@ -643,6 +643,122 @@ public class RecordingAccountDefaultConfiguration extends Resource {
     }
 
     @JsonDeserialize(
+        builder = VoiceV2ConfigurationRecordingMediaTransformation.Builder.class
+    )
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class VoiceV2ConfigurationRecordingMediaTransformation {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("type")
+        @Getter
+        private final RecordingAccountDefaultConfiguration.Type type;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("mediaTransformationId")
+        @Getter
+        private final String mediaTransformationId;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("description")
+        @Getter
+        private final String description;
+
+        private VoiceV2ConfigurationRecordingMediaTransformation(
+            Builder builder
+        ) {
+            this.type = builder.type;
+            this.mediaTransformationId = builder.mediaTransformationId;
+            this.description = builder.description;
+        }
+
+        public static Builder builder(
+            final RecordingAccountDefaultConfiguration.Type type,
+            final String mediaTransformationId
+        ) {
+            return new Builder(type, mediaTransformationId);
+        }
+
+        public static VoiceV2ConfigurationRecordingMediaTransformation fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(
+                jsonString,
+                VoiceV2ConfigurationRecordingMediaTransformation.class
+            );
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("type")
+            private RecordingAccountDefaultConfiguration.Type type;
+
+            @JsonProperty("mediaTransformationId")
+            private String mediaTransformationId;
+
+            @JsonProperty("description")
+            private String description;
+
+            @JsonCreator
+            public Builder(
+                @JsonProperty(
+                    "type"
+                ) final RecordingAccountDefaultConfiguration.Type type,
+                @JsonProperty(
+                    "mediaTransformationId"
+                ) final String mediaTransformationId
+            ) {
+                this.type = type;
+                this.mediaTransformationId = mediaTransformationId;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("description")
+            public Builder description(String description) {
+                this.description = description;
+                return this;
+            }
+
+            public VoiceV2ConfigurationRecordingMediaTransformation build() {
+                return new VoiceV2ConfigurationRecordingMediaTransformation(
+                    this
+                );
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            VoiceV2ConfigurationRecordingMediaTransformation other =
+                (VoiceV2ConfigurationRecordingMediaTransformation) o;
+            return (
+                Objects.equals(type, other.type) &&
+                Objects.equals(
+                    mediaTransformationId,
+                    other.mediaTransformationId
+                ) &&
+                Objects.equals(description, other.description)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(type, mediaTransformationId, description);
+        }
+    }
+
+    @JsonDeserialize(
         builder = VoiceV2ConfigurationRecordingConfiguration.Builder.class
     )
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -675,6 +791,13 @@ public class RecordingAccountDefaultConfiguration extends Resource {
         @Getter
         private final List<VoiceV2ConfigurationRecordingFeature> features;
 
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("mediaTransformations")
+        @Getter
+        private final List<
+            VoiceV2ConfigurationRecordingMediaTransformation
+        > mediaTransformations;
+
         private VoiceV2ConfigurationRecordingConfiguration(Builder builder) {
             this.configurationType = builder.configurationType;
             this.compositionPolicy = builder.compositionPolicy;
@@ -683,6 +806,7 @@ public class RecordingAccountDefaultConfiguration extends Resource {
             this.conferenceRecordingStatusCallback =
                 builder.conferenceRecordingStatusCallback;
             this.features = builder.features;
+            this.mediaTransformations = builder.mediaTransformations;
         }
 
         public static Builder builder(
@@ -719,6 +843,11 @@ public class RecordingAccountDefaultConfiguration extends Resource {
 
             @JsonProperty("features")
             private List<VoiceV2ConfigurationRecordingFeature> features;
+
+            @JsonProperty("mediaTransformations")
+            private List<
+                VoiceV2ConfigurationRecordingMediaTransformation
+            > mediaTransformations;
 
             @JsonCreator
             public Builder(
@@ -766,6 +895,17 @@ public class RecordingAccountDefaultConfiguration extends Resource {
                 return this;
             }
 
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("mediaTransformations")
+            public Builder mediaTransformations(
+                List<
+                    VoiceV2ConfigurationRecordingMediaTransformation
+                > mediaTransformations
+            ) {
+                this.mediaTransformations = mediaTransformations;
+                return this;
+            }
+
             public VoiceV2ConfigurationRecordingConfiguration build() {
                 return new VoiceV2ConfigurationRecordingConfiguration(this);
             }
@@ -794,7 +934,8 @@ public class RecordingAccountDefaultConfiguration extends Resource {
                     conferenceRecordingStatusCallback,
                     other.conferenceRecordingStatusCallback
                 ) &&
-                Objects.equals(features, other.features)
+                Objects.equals(features, other.features) &&
+                Objects.equals(mediaTransformations, other.mediaTransformations)
             );
         }
 
@@ -805,7 +946,8 @@ public class RecordingAccountDefaultConfiguration extends Resource {
                 compositionPolicy,
                 callRecordingStatusCallback,
                 conferenceRecordingStatusCallback,
-                features
+                features,
+                mediaTransformations
             );
         }
     }

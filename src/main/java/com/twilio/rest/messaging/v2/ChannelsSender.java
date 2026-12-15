@@ -2209,12 +2209,18 @@ public class ChannelsSender extends Resource {
         @Getter
         private final ChannelsSender.AccountType accountType;
 
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("user_access_token")
+        @Getter
+        private final String userAccessToken;
+
         private MessagingV2ChannelsSenderConfiguration(Builder builder) {
             this.wabaId = builder.wabaId;
             this.verificationMethod = builder.verificationMethod;
             this.verificationCode = builder.verificationCode;
             this.voiceApplicationSid = builder.voiceApplicationSid;
             this.accountType = builder.accountType;
+            this.userAccessToken = builder.userAccessToken;
         }
 
         public static Builder builder() {
@@ -2249,6 +2255,9 @@ public class ChannelsSender extends Resource {
 
             @JsonProperty("account_type")
             private ChannelsSender.AccountType accountType;
+
+            @JsonProperty("user_access_token")
+            private String userAccessToken;
 
             @JsonInclude(JsonInclude.Include.NON_EMPTY)
             @JsonProperty("waba_id")
@@ -2287,6 +2296,13 @@ public class ChannelsSender extends Resource {
                 return this;
             }
 
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("user_access_token")
+            public Builder userAccessToken(String userAccessToken) {
+                this.userAccessToken = userAccessToken;
+                return this;
+            }
+
             public MessagingV2ChannelsSenderConfiguration build() {
                 return new MessagingV2ChannelsSenderConfiguration(this);
             }
@@ -2312,7 +2328,8 @@ public class ChannelsSender extends Resource {
                     voiceApplicationSid,
                     other.voiceApplicationSid
                 ) &&
-                Objects.equals(accountType, other.accountType)
+                Objects.equals(accountType, other.accountType) &&
+                Objects.equals(userAccessToken, other.userAccessToken)
             );
         }
 
@@ -2323,7 +2340,8 @@ public class ChannelsSender extends Resource {
                 verificationMethod,
                 verificationCode,
                 voiceApplicationSid,
-                accountType
+                accountType,
+                userAccessToken
             );
         }
     }

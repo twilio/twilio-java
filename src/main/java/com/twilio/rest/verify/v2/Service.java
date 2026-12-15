@@ -16,6 +16,7 @@ package com.twilio.rest.verify.v2;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParseException;
@@ -23,6 +24,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.twilio.base.Resource;
 import com.twilio.base.Resource;
@@ -36,6 +38,7 @@ import java.net.URI;
 import java.time.ZonedDateTime;
 import java.util.Map;
 import java.util.Objects;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.ToString;
 
@@ -61,6 +64,107 @@ public class Service extends Resource {
 
     public static ServiceUpdater updater(final String pathSid) {
         return new ServiceUpdater(pathSid);
+    }
+
+    @JsonDeserialize(builder = VerifyV2ServiceEmail.Builder.class)
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @ToString
+    public static class VerifyV2ServiceEmail {
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("from")
+        @Getter
+        private final String from;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("from_name")
+        @Getter
+        private final String fromName;
+
+        @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @JsonProperty("template_id")
+        @Getter
+        private final String templateId;
+
+        private VerifyV2ServiceEmail(Builder builder) {
+            this.from = builder.from;
+            this.fromName = builder.fromName;
+            this.templateId = builder.templateId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static VerifyV2ServiceEmail fromJson(
+            String jsonString,
+            ObjectMapper mapper
+        ) throws IOException {
+            return mapper.readValue(jsonString, VerifyV2ServiceEmail.class);
+        }
+
+        @JsonIgnoreProperties(ignoreUnknown = true)
+        @JsonPOJOBuilder(withPrefix = "")
+        public static class Builder {
+
+            @JsonProperty("from")
+            private String from;
+
+            @JsonProperty("from_name")
+            private String fromName;
+
+            @JsonProperty("template_id")
+            private String templateId;
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("from")
+            public Builder from(String from) {
+                this.from = from;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("from_name")
+            public Builder fromName(String fromName) {
+                this.fromName = fromName;
+                return this;
+            }
+
+            @JsonInclude(JsonInclude.Include.NON_EMPTY)
+            @JsonProperty("template_id")
+            public Builder templateId(String templateId) {
+                this.templateId = templateId;
+                return this;
+            }
+
+            public VerifyV2ServiceEmail build() {
+                return new VerifyV2ServiceEmail(this);
+            }
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+
+            VerifyV2ServiceEmail other = (VerifyV2ServiceEmail) o;
+            return (
+                Objects.equals(from, other.from) &&
+                Objects.equals(fromName, other.fromName) &&
+                Objects.equals(templateId, other.templateId)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(from, fromName, templateId);
+        }
     }
 
     /**
@@ -145,6 +249,9 @@ public class Service extends Resource {
     private final Boolean dtmfInputRequired;
 
     @Getter
+    private final VerifyV2ServiceEmail email;
+
+    @Getter
     private final String friendlyName;
 
     @Getter
@@ -203,6 +310,7 @@ public class Service extends Resource {
             "do_not_share_warning_enabled"
         ) final Boolean doNotShareWarningEnabled,
         @JsonProperty("dtmf_input_required") final Boolean dtmfInputRequired,
+        @JsonProperty("email") final VerifyV2ServiceEmail email,
         @JsonProperty("friendly_name") final String friendlyName,
         @JsonProperty("links") final Map<String, String> links,
         @JsonProperty("lookup_enabled") final Boolean lookupEnabled,
@@ -227,6 +335,7 @@ public class Service extends Resource {
         this.defaultTemplateSid = defaultTemplateSid;
         this.doNotShareWarningEnabled = doNotShareWarningEnabled;
         this.dtmfInputRequired = dtmfInputRequired;
+        this.email = email;
         this.friendlyName = friendlyName;
         this.links = links;
         this.lookupEnabled = lookupEnabled;
@@ -265,6 +374,7 @@ public class Service extends Resource {
                 other.doNotShareWarningEnabled
             ) &&
             Objects.equals(dtmfInputRequired, other.dtmfInputRequired) &&
+            Objects.equals(email, other.email) &&
             Objects.equals(friendlyName, other.friendlyName) &&
             Objects.equals(links, other.links) &&
             Objects.equals(lookupEnabled, other.lookupEnabled) &&
@@ -295,6 +405,7 @@ public class Service extends Resource {
             defaultTemplateSid,
             doNotShareWarningEnabled,
             dtmfInputRequired,
+            email,
             friendlyName,
             links,
             lookupEnabled,

@@ -210,7 +210,7 @@
     </profile>
   </profiles>
   <properties>
-    <jackson.version>2.18.6</jackson.version>
+    <jackson.version>2.18.13</jackson.version>
     <javadoc.plugin.version>3.12.0</javadoc.plugin.version>
     <jjwt.version>0.12.6</jjwt.version>
     <lombok.version>1.18.48</lombok.version>

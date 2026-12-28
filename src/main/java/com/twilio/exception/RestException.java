@@ -54,14 +54,15 @@ public class RestException {
      *
      * @param json JSON blob
      * @param objectMapper JSON reader
-     * @return Rest Exception as an object
+     * @return Rest Exception as an object, or null if the body is not a valid JSON error
      */
     public static RestException fromJson(final InputStream json, final ObjectMapper objectMapper) {
         // Convert all checked exception to Runtime
         try {
             return objectMapper.readValue(json, RestException.class);
         } catch (final JsonMappingException | JsonParseException e) {
-            throw new ApiException(e.getMessage(), e);
+            // Not a Twilio error body, e.g. an HTML page from a gateway. Callers report the HTTP status instead.
+            return null;
         } catch (final IOException e) {
             throw new ApiConnectionException(e.getMessage(), e);
         }

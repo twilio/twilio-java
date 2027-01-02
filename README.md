@@ -271,6 +271,25 @@ This will result in the `hostname` transforming from `api.twilio.com` to `api.sy
 
 To use multiple region within same application, refer [MultiRegionClient.md](https://github.com/twilio/twilio-java/blob/main/examples/MultiRegionClient.md)
 
+### Validate Webhooks With Repeated Form Parameters
+
+Use `RequestValidator.validateWithMultiValueParams` when a webhook repeats a form
+field such as `MessagingBinding.Address`. Preserve every value from the incoming
+form instead of flattening the request to a single value per name:
+
+```java
+RequestValidator validator = new RequestValidator(authToken);
+Map<String, List<String>> form = new HashMap<>();
+form.put("MessagingBinding.Address", Arrays.asList("+13255550100", "+14155550100"));
+boolean valid = validator.validateWithMultiValueParams(webhookUrl, form, signature);
+```
+
+Pass the exact public URL (including its query string) and `X-Twilio-Signature`
+header. Keys and distinct values are sorted without changing your map or lists.
+For SharedKey webhooks, the four-argument variant accepts the algorithm returned
+by `RequestValidator.getSignatureAlgorithm(signatureSettingsHeader)`. The existing
+single-value `validate` and JSON-body APIs are unchanged.
+
 ### Enable Debug Logging
 
 This library uses SLF4J for logging. Consult the [SFL4J documentation](http://slf4j.org/docs.html) for information about logging configuration.

@@ -67,6 +67,67 @@ public class RequestValidator {
             secureCompare(signatureWithoutPort, expectedSignature);
     }
 
+    /**
+     * Validates a webhook whose form parameters can have multiple values per name, using HMAC-SHA1.
+     * Keys and distinct values are sorted, and each value is prefixed with its parameter name.
+     * The supplied map and lists are not modified.
+     *
+     * @param url the full webhook URL, including its query string
+     * @param params all form values per name; null or empty lists contribute nothing, and null values
+     *               are treated as empty strings
+     * @param expectedSignature the value of {@link #SIGNATURE_HEADER}
+     * @return whether the request matches the provided signature
+     */
+    public boolean validateWithMultiValueParams(String url, Map<String, List<String>> params,
+                                               String expectedSignature) {
+        return validateWithMultiValueParams(url, params, expectedSignature, null);
+    }
+
+    /**
+     * Validates a multi-valued form webhook with the given signing algorithm.
+     *
+     * @param url the full webhook URL, including its query string
+     * @param params all form values per name, as described in
+     *               {@link #validateWithMultiValueParams(String, Map, String)}
+     * @param expectedSignature the value of {@link #SIGNATURE_HEADER}
+     * @param algorithm see {@link #validate(String, Map, String, String)}
+     * @return whether the request matches the provided signature; unsupported algorithms return false
+     */
+    public boolean validateWithMultiValueParams(String url, Map<String, List<String>> params,
+                                               String expectedSignature, String algorithm) {
+        String macAlgorithm = toMacAlgorithm(algorithm);
+        if (macAlgorithm == null) {
+            return false;
+        }
+        try {
+            StringBuilder parameters = new StringBuilder();
+            if (params != null) {
+                List<String> keys = new ArrayList<>(params.keySet());
+                Collections.sort(keys);
+                for (String key : keys) {
+                    List<String> values = params.get(key);
+                    if (values == null) {
+                        continue;
+                    }
+                    SortedSet<String> sortedValues = new TreeSet<>();
+                    for (String value : values) {
+                        sortedValues.add(value == null ? "" : value);
+                    }
+                    for (String value : sortedValues) {
+                        parameters.append(key).append(value);
+                    }
+                }
+            }
+            String suffix = parameters.toString();
+            String signatureWithPort = sign(addPort(url) + suffix, macAlgorithm);
+            String signatureWithoutPort = sign(removePort(url) + suffix, macAlgorithm);
+            return secureCompare(signatureWithPort, expectedSignature) ||
+                secureCompare(signatureWithoutPort, expectedSignature);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public boolean validate(String url, String body, String expectedSignature) throws URISyntaxException {
         return validate(url, body, expectedSignature, null);
     }
@@ -153,10 +214,19 @@ public class RequestValidator {
                 }
             }
 
+            return sign(builder.toString(), macAlgorithm);
+
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private String sign(String data, String macAlgorithm) {
+        try {
             Mac mac = Mac.getInstance(macAlgorithm);
             mac.init(new SecretKeySpec(secret, macAlgorithm));
 
-            byte[] rawHmac = mac.doFinal(builder.toString().getBytes(StandardCharsets.UTF_8));
+            byte[] rawHmac = mac.doFinal(data.getBytes(StandardCharsets.UTF_8));
             return Base64.getEncoder().encodeToString(rawHmac);
 
         } catch (Exception e) {
